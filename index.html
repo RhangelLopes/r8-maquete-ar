@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}*{box-sizing:border-box}</style>
+</head>
+<body>
+
+<title>Maquete AR U-2316</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+/* Layout: visualizador 3D dominante + painel de TAGs (lateral no desktop, abaixo no celular) */
+:root {
+  --bg: #eef1f4; --panel: #ffffff; --fg: #18212b; --muted: #5b6875; --line: #d5dbe2;
+  --accent: #d96d10; --accent-fg: #ffffff; --stage: #dfe5eb; --chip: rgba(255,255,255,.92); --chip-fg: #18212b;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11171d; --panel: #18212a; --fg: #e6ebf0; --muted: #98a6b3; --line: #2b3845;
+  --accent: #f0892e; --accent-fg: #1a1006; --stage: #1c2630; --chip: rgba(24,33,42,.92); --chip-fg: #e6ebf0; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11171d; --panel: #18212a; --fg: #e6ebf0; --muted: #98a6b3; --line: #2b3845;
+  --accent: #f0892e; --accent-fg: #1a1006; --stage: #1c2630; --chip: rgba(24,33,42,.92); --chip-fg: #e6ebf0; color-scheme: dark }
+
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.wrap { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 24px; max-width: 1400px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+h1 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -.01em; text-wrap: balance; }
+h1 small { font-family: var(--font-mono); font-weight: 400; font-size: .8rem; color: var(--muted); margin-left: 8px; }
+.demo-flag { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 2px 8px; }
+
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 14px; align-items: start; }
+@media (max-width: 860px) { .main { grid-template-columns: minmax(0, 1fr); } }
+
+.stage { position: relative; background: var(--stage); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: min(72vh, 680px); min-height: 360px; }
+model-viewer { width: 100%; height: 100%; --poster-color: transparent; background: transparent; }
+.toolbar { position: absolute; left: 10px; top: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 8px; pointer-events: none; }
+.toolbar > * { pointer-events: auto; }
+.tb { font: 500 .85rem var(--font-body); background: var(--chip); color: var(--chip-fg); border: 1px solid var(--line); border-radius: 6px; padding: 7px 11px; cursor: pointer; }
+.tb[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.tb:focus-visible, .ar-btn:focus-visible, .tag-row:focus-visible, .cls:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ar-btn { position: absolute; right: 12px; bottom: 12px; font: 600 1rem var(--font-body); background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 8px; padding: 12px 18px; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+.ar-note { position: absolute; left: 12px; bottom: 12px; max-width: min(360px, calc(100% - 24px)); font-size: .8rem; background: var(--chip); color: var(--chip-fg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+
+.hotspot { font: 500 .68rem var(--font-mono); background: var(--chip); color: var(--chip-fg); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--accent)); border-radius: 4px; padding: 2px 6px; white-space: nowrap; cursor: pointer; transform: translateY(-50%); }
+.hotspot[data-sel="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.hide-labels .hotspot { display: none; }
+.xray .hotspot:not([data-sel="true"]) { opacity: .35; }
+.hotspot[data-hidden="true"] { display: none; }
+
+aside { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; display: grid; gap: 0; min-width: 0; }
+aside section { padding: 14px; border-bottom: 1px solid var(--line); min-width: 0; }
+aside section:last-child { border-bottom: 0; }
+.label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 0 0 8px; }
+
+.card-tag { font: 600 1.05rem var(--font-mono); margin: 0; word-break: break-word; }
+.card-cls { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; color: var(--muted); margin-top: 2px; }
+.dot { width: 10px; height: 10px; border-radius: 2px; background: var(--c); flex: none; }
+.card-desc { margin: 8px 0 0; }
+.empty { color: var(--muted); margin: 0; }
+.props { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 10px 0 0; font-size: .88rem; }
+.props dt { color: var(--muted); }
+.props dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+
+.classes { display: grid; gap: 4px; }
+.cls { display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 1px solid transparent; border-radius: 6px; padding: 5px 6px; color: var(--fg); font: .88rem var(--font-body); cursor: pointer; text-align: left; }
+.cls:hover { border-color: var(--line); }
+.cls .n { margin-left: auto; font: .8rem var(--font-mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.cls[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+
+#busca { width: 100%; font: .9rem var(--font-mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); }
+.tags { display: grid; gap: 2px; max-height: 280px; overflow-y: auto; margin-top: 8px; }
+.tag-row { display: flex; align-items: center; gap: 8px; background: none; border: 0; border-radius: 5px; padding: 6px; color: var(--fg); font: .85rem var(--font-mono); cursor: pointer; text-align: left; width: 100%; }
+.tag-row:hover { background: var(--bg); }
+.tag-row[aria-current="true"] { background: var(--accent); color: var(--accent-fg); }
+.how { font-size: .85rem; color: var(--muted); margin: 0; display: grid; gap: 6px; }
+.how b { color: var(--fg); font-weight: 500; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Unidade U-2316 <small>maquete 1:50</small></h1>
+    <span class="demo-flag">Modelo de exemplo · R8 TAG Vision</span>
+  </header>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <model-viewer id="mv" src="planta_demo.glb" alt="Maquete 3D de exemplo da unidade de processo U-2316"
+        camera-controls touch-action="pan-y" shadow-intensity="0.8" exposure="1.05"
+        camera-orbit="35deg 62deg auto" field-of-view="32deg" interaction-prompt="none"
+        ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+        <button slot="ar-button" class="ar-btn" id="arBtn">Ver na minha mesa</button>
+      </model-viewer>
+      <div class="toolbar">
+        <button class="tb" id="btnXray" aria-pressed="false">Raio-X</button>
+        <button class="tb" id="btnLabels" aria-pressed="true">TAGs</button>
+        <button class="tb" id="btnReset">Vista inicial</button>
+      </div>
+      <div class="ar-note" id="arNote" hidden></div>
+    </div>
+
+    <aside>
+      <section aria-live="polite">
+        <p class="label">Item selecionado</p>
+        <div id="card"><p class="empty">Toque num objeto da maquete ou num TAG da lista.</p></div>
+      </section>
+      <section>
+        <p class="label">Classes (toque para mostrar ou ocultar)</p>
+        <div class="classes" id="classes"></div>
+      </section>
+      <section>
+        <p class="label">TAGs</p>
+        <input id="busca" type="search" placeholder="Buscar TAG, ex.: LT-2316" autocomplete="off">
+        <div class="tags" id="tags"></div>
+      </section>
+      <section>
+        <p class="label">Como ver em realidade aumentada</p>
+        <div class="how">
+          <span><b>Android ou iPhone:</b> toque em "Ver na minha mesa", aponte a câmera para uma mesa e mova o celular devagar até a maquete aparecer.</span>
+          <span><b>Ajuste:</b> arraste para mover, gire com dois dedos e aproxime com pinça.</span>
+          <span><b>Sem AR no aparelho:</b> o 3D continua funcionando aqui, com giro, zoom e seleção de TAG.</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const TAGS = [
+ {"tag":"BASE-U2316","classe":"Civil","descricao":"Laje de concreto da unidade","pos":[0.0,0.0,0.2],"cor":"#9e9e99"},
+ {"tag":"PR-2316","classe":"Estrutura","descricao":"Pipe rack principal","pos":[0.0,0.132,-0.15],"cor":"#f2cc19"},
+ {"tag":"TQ-2316002","classe":"Tanques e Vasos","descricao":"Tanque de armazenamento 120 m³","pos":[-0.2,0.152,0.08],"cor":"#8c99ad"},
+ {"tag":"V-2316001","classe":"Tanques e Vasos","descricao":"Vaso separador horizontal","pos":[0.03,0.082,0.06],"cor":"#8c99ad"},
+ {"tag":"P-2316004","classe":"Trocadores","descricao":"Trocador casco-tubo","pos":[0.22,0.048,0.1],"cor":"#8c5bbf"},
+ {"tag":"B-2316003A","classe":"Bombas","descricao":"Bomba centrífuga A (reserva B)","pos":[-0.09,0.036,-0.05],"cor":"#2872d8"},
+ {"tag":"M-2316003A","classe":"Motores","descricao":"Motor elétrico 75 kW da bomba A","pos":[-0.056,0.038,-0.05],"cor":"#194c8c"},
+ {"tag":"B-2316003B","classe":"Bombas","descricao":"Bomba centrífuga B (reserva A)","pos":[-0.09,0.036,0.0],"cor":"#2872d8"},
+ {"tag":"M-2316003B","classe":"Motores","descricao":"Motor elétrico 75 kW da bomba B","pos":[-0.056,0.038,0.0],"cor":"#194c8c"},
+ {"tag":"6\"-HC-2316-001-B1","classe":"Tubulação","descricao":"Saída do tanque para sucção das bombas","pos":[-0.13,0.03,0.02],"cor":"#ea8c28"},
+ {"tag":"6\"-HC-2316-002-B1","classe":"Tubulação","descricao":"Sucção da bomba reserva","pos":[-0.114,0.028,0.0],"cor":"#ea8c28"},
+ {"tag":"4\"-HC-2316-003-B1","classe":"Tubulação","descricao":"Recalque das bombas para o vaso","pos":[-0.088,0.13,-0.1],"cor":"#ea8c28"},
+ {"tag":"4\"-HC-2316-004-B1","classe":"Tubulação","descricao":"Saída do vaso para o trocador","pos":[0.13,0.06,0.08],"cor":"#ea8c28"},
+ {"tag":"3\"-HC-2316-005-B1","classe":"Tubulação","descricao":"Saída do trocador para o pipe rack","pos":[0.3,0.13,-0.02],"cor":"#ea8c28"},
+ {"tag":"XV-2316201","classe":"Válvulas","descricao":"Válvula de bloqueio automática na saída do tanque","pos":[-0.13,0.042,0.04],"cor":"#d83333"},
+ {"tag":"HV-2316202","classe":"Válvulas","descricao":"Válvula manual no recalque","pos":[-0.072,0.08,-0.05],"cor":"#d83333"},
+ {"tag":"PSV-2316203","classe":"Válvulas","descricao":"Válvula de segurança do vaso (set 10 bar)","pos":[0.03,0.1,0.06],"cor":"#d83333"},
+ {"tag":"LT-2316102","classe":"Instrumentos","descricao":"Transmissor de nível do tanque (radar)","pos":[-0.2,0.164,0.052],"cor":"#26ad60"},
+ {"tag":"PT-2316101","classe":"Instrumentos","descricao":"Transmissor de pressão no recalque","pos":[-0.088,0.11,-0.044],"cor":"#26ad60"},
+ {"tag":"FT-2316103","classe":"Instrumentos","descricao":"Medidor de vazão na saída do vaso","pos":[0.13,0.072,0.08],"cor":"#26ad60"},
+ {"tag":"TT-2316104","classe":"Instrumentos","descricao":"Transmissor de temperatura na saída do trocador","pos":[0.3,0.072,0.1],"cor":"#26ad60"},
+ {"tag":"LT-2316105","classe":"Instrumentos","descricao":"Transmissor de nível do vaso","pos":[-0.03,0.09,0.06],"cor":"#26ad60"}
+];
+// Propriedades de exemplo por TAG (na versão final vêm do banco do R8 TAG Vision / aba AutoCAD do Navisworks)
+const PROPS = {
+ "BASE-U2316": {"Área":"U-2316","Material":"Concreto armado","Espessura":"300 mm"},
+ "PR-2316": {"Tipo":"Pipe rack","Vãos":"4 × 6 m","Altura":"6 m","Material":"Aço ASTM A572"},
+ "TQ-2316002": {"Produto":"Diesel S10","Capacidade":"120 m³","Diâmetro":"5,2 m","Altura":"7 m","Fluxograma":"DE-2316-001"},
+ "V-2316001": {"Serviço":"Separador","Pressão de projeto":"10 bar","Temperatura de projeto":"80 °C","Comprimento":"7 m","Fluxograma":"DE-2316-001"},
+ "P-2316004": {"Tipo":"Casco-tubo","Área de troca":"42 m²","Fluido casco":"Água de resfriamento","Fluxograma":"DE-2316-002"},
+ "B-2316003A": {"Tipo":"Centrífuga","Vazão":"120 m³/h","Altura manométrica":"55 m","Fluxograma":"DE-2316-001"},
+ "B-2316003B": {"Tipo":"Centrífuga (reserva)","Vazão":"120 m³/h","Altura manométrica":"55 m","Fluxograma":"DE-2316-001"},
+ "M-2316003A": {"Potência":"75 kW","Tensão":"480 V","Rotação":"3550 rpm","Painel":"PN-2206 / gaveta 3"},
+ "M-2316003B": {"Potência":"75 kW","Tensão":"480 V","Rotação":"3550 rpm","Painel":"PN-2206 / gaveta 4"},
+ "6\"-HC-2316-001-B1": {"Diâmetro":"6\"","Spec":"B1","Fluido":"Diesel","Pressão de teste":"15 bar","Isométrico":"IS-2316-001"},
+ "6\"-HC-2316-002-B1": {"Diâmetro":"6\"","Spec":"B1","Fluido":"Diesel","Pressão de teste":"15 bar","Isométrico":"IS-2316-002"},
+ "4\"-HC-2316-003-B1": {"Diâmetro":"4\"","Spec":"B1","Fluido":"Diesel","Pressão de teste":"15 bar","Isométrico":"IS-2316-003"},
+ "4\"-HC-2316-004-B1": {"Diâmetro":"4\"","Spec":"B1","Fluido":"Diesel","Pressão de teste":"15 bar","Isométrico":"IS-2316-004"},
+ "3\"-HC-2316-005-B1": {"Diâmetro":"3\"","Spec":"B1","Fluido":"Diesel","Pressão de teste":"15 bar","Isométrico":"IS-2316-005"},
+ "XV-2316201": {"Tipo":"Esfera, atuada","Diâmetro":"6\"","Atuador":"Pneumático, falha fecha","Fluxograma":"DE-2316-001"},
+ "HV-2316202": {"Tipo":"Gaveta, manual","Diâmetro":"4\"","Classe":"150#","Fluxograma":"DE-2316-001"},
+ "PSV-2316203": {"Ajuste":"10 bar","Descarga":"Tocha","Orifício":"J","Fluxograma":"DE-2316-001"},
+ "LT-2316102": {"Variável":"Nível","Princípio":"Radar","Faixa":"0–7 m","Sinal":"4–20 mA HART"},
+ "PT-2316101": {"Variável":"Pressão","Faixa":"0–16 bar","Sinal":"4–20 mA HART"},
+ "FT-2316103": {"Variável":"Vazão","Princípio":"Coriolis","Faixa":"0–150 m³/h","Sinal":"4–20 mA HART"},
+ "TT-2316104": {"Variável":"Temperatura","Elemento":"PT-100","Faixa":"0–150 °C","Sinal":"4–20 mA HART"},
+ "LT-2316105": {"Variável":"Nível","Princípio":"Pressão diferencial","Faixa":"0–2,6 m","Sinal":"4–20 mA HART"}
+};
+const HIGHLIGHT = [1.0, 0.78, 0.05, 1];
+const XRAY_ALPHA = 0.12;
+
+const mv = document.getElementById('mv');
+const byTag = new Map(TAGS.map(t => [t.tag, t]));
+const hiddenClasses = new Set();
+let selected = null;
+let xray = false;
+let mats = new Map(); // tag -> {mat, base}
+
+// rótulos 3D
+TAGS.forEach((t, i) => {
+  if (t.classe === 'Civil') return;
+  const b = document.createElement('button');
+  b.className = 'hotspot'; b.slot = 'hotspot-' + i; b.dataset.tag = t.tag;
+  b.dataset.position = t.pos.map(v => v + 'm').join(' ');
+  b.dataset.normal = '0m 1m 0m';
+  b.style.setProperty('--c', t.cor);
+  b.textContent = t.tag;
+  b.addEventListener('click', e => { e.stopPropagation(); select(t.tag, true); });
+  mv.appendChild(b);
+});
+
+// classes
+const classesEl = document.getElementById('classes');
+const classCount = {};
+TAGS.forEach(t => { classCount[t.classe] = classCount[t.classe] || { n: 0, cor: t.cor }; classCount[t.classe].n++; });
+Object.entries(classCount).forEach(([c, v]) => {
+  const b = document.createElement('button');
+  b.className = 'cls'; b.setAttribute('aria-pressed', 'true'); b.dataset.cls = c;
+  b.innerHTML = '<span class="dot"></span><span class="nm"></span><span class="n"></span>';
+  b.querySelector('.dot').style.setProperty('--c', v.cor);
+  b.querySelector('.nm').textContent = c;
+  b.querySelector('.n').textContent = v.n;
+  b.addEventListener('click', () => {
+    if (hiddenClasses.has(c)) hiddenClasses.delete(c); else hiddenClasses.add(c);
+    b.setAttribute('aria-pressed', hiddenClasses.has(c) ? 'false' : 'true');
+    if (selected && hiddenClasses.has(byTag.get(selected).classe)) selected = null;
+    applyLook(); renderList(); renderCard();
+  });
+  classesEl.appendChild(b);
+});
+
+// lista de TAGs
+const tagsEl = document.getElementById('tags');
+const busca = document.getElementById('busca');
+function renderList() {
+  const q = busca.value.trim().toUpperCase();
+  tagsEl.replaceChildren();
+  TAGS.filter(t => !q || t.tag.toUpperCase().includes(q) || t.descricao.toUpperCase().includes(q)).forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tag-row';
+    b.innerHTML = '<span class="dot"></span><span></span>';
+    b.querySelector('.dot').style.setProperty('--c', t.cor);
+    b.lastChild.textContent = t.tag;
+    if (hiddenClasses.has(t.classe)) b.style.opacity = '.45';
+    if (t.tag === selected) b.setAttribute('aria-current', 'true');
+    b.addEventListener('click', () => select(t.tag, true));
+    tagsEl.appendChild(b);
+  });
+}
+busca.addEventListener('input', renderList);
+
+function renderCard() {
+  const card = document.getElementById('card');
+  if (!selected) { card.innerHTML = '<p class="empty">Toque num objeto da maquete ou num TAG da lista.</p>'; return; }
+  const t = byTag.get(selected);
+  card.innerHTML = '<p class="card-tag"></p><span class="card-cls"><span class="dot"></span><span></span></span><p class="card-desc"></p>';
+  card.querySelector('.card-tag').textContent = t.tag;
+  card.querySelector('.card-cls .dot').style.setProperty('--c', t.cor);
+  card.querySelector('.card-cls span:last-child').textContent = t.classe;
+  card.querySelector('.card-desc').textContent = t.descricao;
+  const props = PROPS[t.tag];
+  if (props) {
+    const dl = document.createElement('dl');
+    dl.className = 'props';
+    for (const [k, v] of Object.entries(props)) {
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      dl.append(dt, dd);
+    }
+    card.appendChild(dl);
+  }
+}
+
+// aparência: classes ocultas, Raio-X e destaque
+function applyLook() {
+  for (const [tag, m] of mats) {
+    const t = byTag.get(tag);
+    let color = [...m.base, 1];
+    if (hiddenClasses.has(t.classe)) color[3] = 0;
+    else if (tag === selected) color = HIGHLIGHT.slice();
+    else if (xray && selected) color[3] = XRAY_ALPHA;
+    m.mat.setAlphaMode(color[3] < 1 ? 'BLEND' : 'OPAQUE');
+    m.mat.pbrMetallicRoughness.setBaseColorFactor(color);
+  }
+  mv.querySelectorAll('.hotspot').forEach(h => {
+    const t = byTag.get(h.dataset.tag);
+    h.dataset.hidden = hiddenClasses.has(t.classe) ? 'true' : 'false';
+    h.dataset.sel = h.dataset.tag === selected ? 'true' : 'false';
+  });
+}
+
+function select(tag, focus) {
+  selected = selected === tag && !focus ? null : tag;
+  const t = byTag.get(tag);
+  if (hiddenClasses.has(t.classe)) {
+    hiddenClasses.delete(t.classe);
+    const b = classesEl.querySelector('.cls[data-cls="' + CSS.escape(t.classe) + '"]');
+    if (b) b.setAttribute('aria-pressed', 'true');
+  }
+  applyLook(); renderList(); renderCard();
+  if (focus && t.classe !== 'Civil') {
+    mv.cameraTarget = t.pos.map(v => v + 'm').join(' ');
+    mv.cameraOrbit = 'auto auto 0.32m';
+  }
+}
+
+mv.addEventListener('load', () => {
+  mats = new Map();
+  for (const m of mv.model.materials) {
+    if (!byTag.has(m.name)) continue;
+    const f = m.pbrMetallicRoughness.baseColorFactor;
+    mats.set(m.name, { mat: m, base: [f[0], f[1], f[2]] });
+  }
+  applyLook();
+  updateArNote();
+});
+
+// toque no modelo seleciona o objeto
+mv.addEventListener('click', e => {
+  if (e.target !== mv) return;
+  const m = mv.materialFromPoint(e.clientX, e.clientY);
+  if (m && byTag.has(m.name) && byTag.get(m.name).classe !== 'Civil') select(m.name, false);
+});
+
+const btnXray = document.getElementById('btnXray');
+btnXray.addEventListener('click', () => {
+  xray = !xray; btnXray.setAttribute('aria-pressed', String(xray));
+  mv.classList.toggle('xray', xray);
+  if (xray && !selected) select('V-2316001', true); else applyLook();
+});
+const btnLabels = document.getElementById('btnLabels');
+btnLabels.addEventListener('click', () => {
+  const on = btnLabels.getAttribute('aria-pressed') !== 'true';
+  btnLabels.setAttribute('aria-pressed', String(on));
+  mv.classList.toggle('hide-labels', !on);
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  selected = null; mv.cameraTarget = 'auto auto auto'; mv.cameraOrbit = '35deg 62deg auto'; applyLook(); renderList(); renderCard();
+});
+
+function updateArNote() {
+  const note = document.getElementById('arNote');
+  if (mv.canActivateAR) { note.hidden = true; return; }
+  note.hidden = false;
+  note.textContent = 'AR indisponível nesta janela ou aparelho. Abra o link direto no navegador do celular (Chrome no Android, Safari no iPhone) para ver a maquete na mesa.';
+}
+mv.addEventListener('ar-status', e => {
+  if (e.detail.status === 'failed') {
+    const note = document.getElementById('arNote');
+    note.hidden = false;
+    note.textContent = 'Não foi possível abrir a câmera aqui. Abra o link direto no navegador do celular (Chrome no Android, Safari no iPhone).';
+  }
+});
+
+renderList();
+</script>
+
+</body>
+</html>
